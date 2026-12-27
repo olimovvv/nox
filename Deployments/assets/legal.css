@@ -24,3 +24,16 @@ html.light{color-scheme:light;--bg:#f5f7f4;--s1:#fff;--s2:#e8eee9;--bd:#d5dfd7;-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 h1,h2,.value{overflow-wrap:anywhere} [hidden]{display:none!important}
 @media print{body{background:white;color:black;padding:0}.legal-top,.legal-nav,.legal-art,.legal-toc,.legal-footer,.skip-link{display:none}.legal-layout{display:block}.legal-hero{padding:0 0 24px;min-height:0}.legal-copy{max-width:none}p,li,.value,.label,.lede,.upd,.stamp,strong,h1,h2,a{color:black!important}.legal-section{break-inside:avoid}.card,.callout,.note{background:none;border-color:#bbb}}
+
+/* Nightfall: keep legal text and navigation unchanged, align with workspace palette. */
+@media screen{
+ :root{--bg:#0c1012;--s1:#121719;--s2:#192023;--bd:#303c41;--bd2:#46555a;--t1:#eef3f2;--t2:#a9b5b7;--t-cap:#a2afb1;--acc:#8cdbb7}
+ html.light{--bg:#f4f3ee;--s1:#fdfcf8;--s2:#eeeee8;--bd:#d2dad2;--bd2:#a9b9ae;--t1:#192522;--t2:#4f605c;--t-cap:#53645f;--acc:#246c4d}
+ .legal-hero{background:radial-gradient(ellipse at 90% 30%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 54%)}
+ .legal-hero h1{font-weight:600;letter-spacing:-.06em}
+ .legal-nav a{border-radius:4px 4px 0 0}
+ .legal-toc a{border-radius:0 8px 8px 0}
+ .card,.callout,.note{border-color:var(--bd);border-radius:16px}
+ .callout,.note{border-inline-start:3px solid var(--acc)}
+ .legal-section h2{font-weight:600}
+}
