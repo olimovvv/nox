@@ -14,7 +14,7 @@
 <style>
 /* Same tokens as the app — this page must feel like Nox, not like a server error. Self-contained so
    it renders even if the main bundle never loads (which is often WHY someone lands here). */
-:root{--bg:#0c1012;--s1:#121719;--s2:#192023;--s3:#232c30;--t1:#eef3f2;--t2:#a9b5b7;--t-cap:#a2afb1;
+:root{--bg:#0a0a0a;--s1:#121212;--s2:#1a1a1a;--s3:#242424;--t1:#fafafa;--t2:#a3a3a3;--t-cap:#a3a3a3;
   --acc:#52d1a4;--acc-d:#071a0e;--bd2:rgba(255,255,255,.14);--moon-base:#b4b4b4;
   --ease-out:cubic-bezier(0.16,1,0.3,1);}
 *{box-sizing:border-box;}
@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;-webkit
   box-shadow:inset 6px 7px 34px rgba(0,0,0,.34),inset 3px 4px 1px rgba(255,255,255,.10);
   -webkit-mask-image:radial-gradient(circle at 72% 26%,rgba(0,0,0,0) 46%,#000 46.9%);
   mask-image:radial-gradient(circle at 72% 26%,rgba(0,0,0,0) 46%,#000 46.9%);
-  filter:drop-shadow(0 0 14px rgba(255,255,255,.07)) drop-shadow(0 0 46px rgba(255,255,255,.035));
+  filter:none;
   animation:breathe 9s ease-in-out infinite;}
 @keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.015);}}
 .wrap{position:relative;z-index:1;max-width:min(560px,90vw);animation:up .7s var(--ease-out) both;}
@@ -47,9 +47,9 @@ p{font-size:16px;line-height:1.6;color:var(--t2);max-width:400px;margin:0 0 32px
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:var(--acc-d);
   font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;text-decoration:none;
   padding:12px 28px;border-radius:10px;border:none;cursor:pointer;
-  box-shadow:0 1px 2px rgba(0,0,0,.15),0 4px 16px -4px rgba(74,222,128,.55);
+  box-shadow:none;
   transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out);}
-.btn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.18),0 10px 26px -4px rgba(74,222,128,.66);}
+.btn:hover{transform:none;box-shadow:none;}
 .btn:active{transform:translateY(0) scale(.985);}
 .btn:focus-visible{outline:2px solid rgba(74,222,128,.55);outline-offset:2px;}
 @media(prefers-reduced-motion:reduce){.moon,.wrap{animation:none;}.btn{transition:none;}}

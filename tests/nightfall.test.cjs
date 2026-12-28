@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.join(__dirname,'..','Deployments');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const css=read('assets/workspace.css');
-const night=css.slice(css.indexOf('/* NOX / Nightfall'));
+const night=css.slice(css.indexOf('/* NOX / Obsidian'));
 const light=night.match(/\.light\s*\{([^}]+)\}/)[1];
 const dark=night.match(/:root\s*\{([^}]+)\}/)[1];
 const values=s=>Object.fromEntries([...s.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})\b/g)].map(([,k,v])=>[k,v]));
@@ -22,7 +22,7 @@ test('theme keeps runtime accent and semantic colors',()=>{
 });
 test('polish is loaded through existing local stylesheet and available offline',()=>{
  assert.match(read('index.html'),/href="assets\/workspace\.css"/);
- assert.match(read('sw.js'),/nox-v10-nightfall/);
+ assert.match(read('sw.js'),/nox-v11-obsidian/);
  assert.match(read('sw.js'),/\/assets\/workspace\.css/);
 });
 test('all four legal pages retain shared stylesheet',()=>{
@@ -35,5 +35,17 @@ test('focus and reduced-motion rules are available',()=>{
  assert.match(night,/@media\(max-width:760px\)/);
 });
 test('only existing local CSS assets, no added external fetch',()=>{
- for(const source of [night,read('assets/legal.css').split('/* Nightfall:')[1]])assert.doesNotMatch(source,/@import|url\s*\(/);
+ for(const source of [night,read('assets/legal.css').split('/* Obsidian:')[1]])assert.doesNotMatch(source,/@import|url\s*\(/);
+});
+
+test('Obsidian presentation layer uses neutral surfaces and no decorative gradients',()=>{
+ for(const source of [dark,light]){
+  const t=values(source);
+  for(const bg of ['--bg','--s1','--s2','--s3','--s4']){
+   const channels=t[bg].slice(1).match(/../g).map(n=>parseInt(n,16));
+   assert.ok(Math.max(...channels)-Math.min(...channels)<=2,bg);
+  }
+ }
+ assert.doesNotMatch(night,/(?:linear|radial|conic)-gradient\s*\(/);
+ assert.doesNotMatch(read('assets/legal.css').split('/* Obsidian:')[1],/(?:linear|radial|conic)-gradient\s*\(/);
 });

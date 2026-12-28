@@ -40,3 +40,13 @@ Use a local checkout or explicitly isolated preview environment (never productio
 5. Legal pages, 404, PWA refresh/offline and mobile performance; compare screenshots and performance scores with the base commit.
 
 Do not add production secrets, change backend configuration, or merge the draft without approval.
+
+## 2026-12-28 — Obsidian refinement of Nightfall (user feedback)
+
+The owner reviewed Nightfall and rejected the decorative gradients as AI-template-like. Reworked the same draft branch, not main.
+
+- Obsidian prioritizes neutral near-black/white surfaces, high legibility, flat fine borders, smaller corner radii and solid hover states; user-selected accent and semantic status/chart colors retain their purpose. No new decorative gradient in the new UI or legal polish.
+- Removed Nightfall's hero/feature/header gradient fills and overrode inherited landing, AI demonstration, pricing, workspace, subscription and card glow/gradient effects. Existing functional color picker, authored custom note covers, SVG/art masks and task/progress/chart semantics stay intact. Original moon, Daily/Arc landscape and workspace iconography remain; decorative artwork is neutral or desaturated.
+- Reduced ornamental motion (ambient moon/stars, AI button breathing and sheen); preserve working interaction, transitions and reduced-motion support. No new JS or dependencies; application HTML, auth, data, billing, storage and security behavior left alone. Updated legal/404 appearance and public-shell cache name to `nox-v11-obsidian`.
+- 19/19 Node tests passed, including new monochrome/no-decorative-gradient contract. Tested text/surface minimum contrast 6.15:1 dark, 5.80:1 light. Revised CSS delimiter balance and SW JS syntax checks passed. The main HTML is byte-identical to original.
+- Browser executable is still unavailable in this environment, so actual rendered mobile/desktop and end-to-end authenticated interaction QA remains pending. No claim of comprehensive WCAG or performance measurement. The earlier browser checklist still applies. Do not merge/deploy until checked and approved.

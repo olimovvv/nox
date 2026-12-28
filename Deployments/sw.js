@@ -4,7 +4,7 @@
 // Deploy: shu fayl index.html bilan bir xil papkada (root) turishi shart.
 // ════════════════════════════════════════════════════════
 
-const CACHE = "nox-v10-nightfall";
+const CACHE = "nox-v11-obsidian";
 
 self.addEventListener("install", (e) => { e.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
