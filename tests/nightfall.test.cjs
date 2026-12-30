@@ -66,3 +66,7 @@ test('moonlight is landing-only, offline-capable and preserves neutral white lig
  assert.match(css,/#view-landing\.nx-moonlight/);
  assert.doesNotMatch(ray,/\bfetch\s*\(/);
 });
+
+test('redundant landing tagline is hidden in the hero and footer for all languages',()=>{
+ assert.match(css,/#view-landing\s+:is\(\.hero-whisper,\.footer-tagline\)\[data-t="hero_whisper"\]\s*\{display:none!important\}/);
+});

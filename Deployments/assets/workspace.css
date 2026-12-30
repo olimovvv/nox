@@ -519,3 +519,6 @@ body.light {color-scheme:light}
 @media(prefers-reduced-motion:reduce) {
   #view-landing.nx-moonlight .nx-ray-field {transition:none}
 }
+
+/* Owner request: remove redundant landing tagline from hero and footer, in every language. */
+#view-landing :is(.hero-whisper,.footer-tagline)[data-t="hero_whisper"] {display:none!important}

@@ -65,3 +65,9 @@ The owner reviewed Nightfall and rejected the decorative gradients as AI-templat
 - Lazy-load only on landing, pointer-transparent and aria-hidden, no user tracking. Caps drawing at 30 fps, 1.2M pixels and 3,800 particles (1,400 on phones); static frame for reduced motion; pauses when hero/view/tab is hidden, static SVG fallback on no WebGL or context loss. Service-worker public shell revision: nox-v12-moonlight.
 - Verification: 20/20 Node regression and presentation tests, syntax checks for changed JavaScript. Actual isolated Chromium/SwiftShader renders at 1440×900, 390×844 and 320×720 with no page exceptions or horizontal overflow, confirmed WebGL rather than fallback; manually inspected desktop/mobile screenshots and refined illumination behind the copy. Verified rays stop when scrolled off hero and light mode hides them. External requests blocked or stubbed; no real authentication/database test or production performance benchmark.
 - This is an experiment on the draft design branch only. No changes to main, auth, database, user data or production deployment. Existing broader staging QA checklist remains applicable.
+
+### Owner follow-up — landing copy and release safety
+
+- Removed the redundant “quietly designed. deeply intentional.” tagline from the landing hero and footer (all translations) using a landing-scoped display:none rule, leaving the current translation and DOM structure intact.
+- 21/21 Node regressions passed.
+- Release blocked: read-only public production comparison found service worker `nox-v32-import-reader` and a newer index with offline support, study tools, import, accessibility and other changes absent from the GitHub main/design branch snapshot. Do not merge/deploy this older snapshot; first reconcile the newest authoritative local source in place and port the visual changes on top of it. No production data or site modifications made and the original Windows D: folder remains inaccessible in this environment.
