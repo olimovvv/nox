@@ -240,3 +240,22 @@
     document.addEventListener('DOMContentLoaded', initialEntry, {once: true});
   } else initialEntry();
 })();
+
+// Landing artwork is loaded separately from authenticated workspace artwork.
+(() => {
+  const current = document.currentScript;
+  if (!current) return;
+  const root = document.getElementById('view-landing');
+  if (!root) return;
+  const load = () => {
+    if (root.classList.contains('hidden')) return;
+    observer.disconnect();
+    const script = document.createElement('script');
+    script.src = new URL('hero-rays.js', current.src).href;
+    script.defer = true;
+    document.head.append(script);
+  };
+  const observer = new MutationObserver(load);
+  observer.observe(root, {attributes:true,attributeFilter:['class']});
+  load();
+})();

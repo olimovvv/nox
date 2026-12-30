@@ -493,3 +493,29 @@ body.light {color-scheme:light}
 .modal-overlay,.sheet-overlay {backdrop-filter:none;-webkit-backdrop-filter:none}
 .auth-home-btn {background:var(--s1);backdrop-filter:none;-webkit-backdrop-filter:none}
 :is(#view-dashboard,#view-landing,#view-login,.modal) .btn-acc:hover {box-shadow:none}
+
+/* NOX Moonlight — dark landing hero only. No decorative colour gradients. */
+#view-landing.nx-moonlight .nx-ray-field {position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease}
+#view-landing.nx-moonlight .nx-ray-field.is-visible {opacity:1}
+.nx-ray-canvas,.nx-ray-fallback {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nx-ray-canvas {visibility:hidden}
+.nx-ray-field.is-webgl .nx-ray-canvas {visibility:visible}
+.nx-ray-field.is-webgl .nx-ray-fallback {visibility:hidden}
+#view-landing.nx-moonlight .sky-moon {left:70%;top:38%;width:min(510px,42vw);height:min(510px,42vw)}
+#view-landing.nx-moonlight .sky-moon-par {transform:none!important}
+@media(min-width:761px) {
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero {align-items:flex-start;text-align:left;padding-left:max(7vw,32px)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero-c {width:44%;max-width:560px}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight :is(.h1,.h2) {font-size:clamp(45px,5.6vw,82px)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight :is(.hero-sub,.hero-value) {margin-left:0}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .trust-row {justify-content:flex-start;margin-left:0;margin-right:0}
+}
+@media(max-width:760px) {
+  #view-landing.nx-moonlight .sky-moon {left:61%;top:22%;width:min(250px,62vw);height:min(250px,62vw)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero {justify-content:flex-start;padding-top:max(220px,35svh)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero-c {max-width:100%}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .trust-row {gap:8px 14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #view-landing.nx-moonlight .nx-ray-field {transition:none}
+}

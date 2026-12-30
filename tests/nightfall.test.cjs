@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.join(__dirname,'..','Deployments');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const css=read('assets/workspace.css');
-const night=css.slice(css.indexOf('/* NOX / Obsidian'));
+const night=css.slice(css.indexOf('/* NOX / Obsidian')).split('/* NOX Moonlight')[0];
 const light=night.match(/\.light\s*\{([^}]+)\}/)[1];
 const dark=night.match(/:root\s*\{([^}]+)\}/)[1];
 const values=s=>Object.fromEntries([...s.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})\b/g)].map(([,k,v])=>[k,v]));
@@ -22,7 +22,7 @@ test('theme keeps runtime accent and semantic colors',()=>{
 });
 test('polish is loaded through existing local stylesheet and available offline',()=>{
  assert.match(read('index.html'),/href="assets\/workspace\.css"/);
- assert.match(read('sw.js'),/nox-v11-obsidian/);
+ assert.match(read('sw.js'),/nox-v12-moonlight/);
  assert.match(read('sw.js'),/\/assets\/workspace\.css/);
 });
 test('all four legal pages retain shared stylesheet',()=>{
@@ -48,4 +48,21 @@ test('Obsidian presentation layer uses neutral surfaces and no decorative gradie
  }
  assert.doesNotMatch(night,/(?:linear|radial|conic)-gradient\s*\(/);
  assert.doesNotMatch(read('assets/legal.css').split('/* Obsidian:')[1],/(?:linear|radial|conic)-gradient\s*\(/);
+});
+
+test('moonlight is landing-only, offline-capable and preserves neutral white light',()=>{
+ const ray=read('assets/hero-rays.js');
+ assert.match(read('assets/artwork-entry.js'),/hero-rays\.js/);
+ assert.match(read('sw.js'),/\/assets\/hero-rays\.js/);
+ assert.match(ray,/gl\.uniform3f\(u\.tint,1,1,1\)/);
+ assert.match(ray,/gl\.uniform3f\(dust\.u\.dustColor,1,1,1\)/);
+ assert.match(ray,/getElementById\('hero-sec'\)/);
+ assert.match(ray,/prefers-reduced-motion: reduce/);
+ assert.match(ray,/webglcontextlost/);
+ assert.match(ray,/IntersectionObserver/);
+ assert.match(ray,/nx-ray-fallback/);
+ assert.match(ray,/copyClearance/);
+ assert.match(read('assets/particle-rays-LICENSE.txt'),/David Haz/);
+ assert.match(css,/#view-landing\.nx-moonlight/);
+ assert.doesNotMatch(ray,/\bfetch\s*\(/);
 });
