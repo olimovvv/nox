@@ -261,3 +261,264 @@ html[data-nx-light-motion] .modal-overlay,html[data-nx-light-motion] .modal-over
 html[data-nx-light-motion] .ai-panel{transition-duration:100ms!important}
 
 #view-daily>.view-hdr:has(>.nx-daily-motion)>.nx-day-art{visibility:hidden}
+
+/* NOX / Obsidian — neutral visual refinement, 2026-12-28
+   Existing theme, navigation, layout and artwork remain the source of truth.
+   All colors inherit the user's accent; no new runtime or third-party dependency. */
+:root {
+  --bg:#0a0a0a; --s1:#121212; --s2:#1a1a1a; --s3:#242424; --s4:#303030;
+  --t1:#fafafa; --t2:#a3a3a3; --t-cap:#a3a3a3;
+  --bd:#2b2b2b; --bd2:#414141;
+  --moonfill:rgba(220,220,220,.13);
+  --nx-surface-radius:10px; --nx-control-radius:7px;
+  --nx-panel-shadow:0 12px 40px rgba(0,0,0,.24);
+  --nx-hairline:none;
+  --nx-space:clamp(14px,2vw,28px);
+}
+.light {
+  --bg:#f5f5f4; --s1:#fcfcfb; --s2:#ebebea; --s3:#dededc; --s4:#cececc;
+  --t1:#191919; --t2:#525252; --t-cap:#525252;
+  --bd:#d7d7d5; --bd2:#bfbfbd;
+  --moonfill:rgba(90,90,90,.13);
+  --nx-panel-shadow:0 12px 36px rgba(0,0,0,.10);
+  --nx-hairline:none;
+}
+body {color-scheme:dark}
+body.light {color-scheme:light}
+
+/* Quiet editorial landing; keep the original moon and local artwork. */
+#view-landing .hero {
+  background:transparent;
+}
+#view-landing .hero-c {max-width:min(760px,100%)}
+#view-landing .hero-head :is(.h1,.h2) {
+  font-size:clamp(48px,8vw,96px);font-weight:500;letter-spacing:-.06em;line-height:1.02;
+}
+#view-landing .hero-head .h2 {color:var(--t2);margin-bottom:24px}
+#view-landing .hero-sub {font-size:clamp(15px,1.6vw,19px);max-width:48ch;line-height:1.6}
+#view-landing .hero-whisper {color:var(--t-cap);letter-spacing:.07em}
+#view-landing .hero-cta {min-height:50px;padding-inline:28px;border-radius:var(--nx-surface-radius)}
+#view-landing .trust-row {gap:12px 20px}
+#view-landing .trust-item {color:var(--t2)}
+#view-landing .land-nav.scrolled {background:var(--s1);backdrop-filter:none}
+#view-landing :is(#features,#pricing,#how,#faq) {max-width:1080px}
+#view-landing .fgrid {gap:12px}
+#view-landing .fcard,#view-landing .fcard.big {
+  border:1px solid var(--bd);background:var(--s1);border-radius:var(--nx-surface-radius);
+  box-shadow:var(--nx-hairline);backdrop-filter:none;
+}
+#view-landing .fcard::after {display:none}
+#view-landing .fcard.big {background:var(--s1)}
+#view-landing .fcard .ftitle {color:var(--t1);font-size:16px;line-height:1.3;letter-spacing:-.025em}
+#view-landing .fcard.big .ftitle {font-size:clamp(19px,2.2vw,25px)}
+#view-landing .fcard .fdesc {color:var(--t2);font-size:13px;line-height:1.65;max-width:100%}
+#view-landing .fcard .ficon {border-radius:var(--nx-surface-radius)}
+#view-landing .pcard {border-radius:var(--nx-surface-radius);border:1px solid var(--bd2);box-shadow:var(--nx-hairline)}
+#view-landing .pcard:not(.pcard-free) {border-color:var(--t-cap)}
+#view-landing .pprice {font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#view-landing .faq-q {min-height:48px;text-align:start}
+#view-landing .faq-a {color:var(--t2);line-height:1.65}
+
+/* Workspace: quiet chrome, legible density and hierarchy. */
+#view-dashboard .topbar {
+  background:var(--s1);border-bottom:1px solid var(--bd);
+}
+#view-dashboard .topbar-word {font-weight:600;letter-spacing:-.045em}
+#view-dashboard .topbar-tabs {gap:3px;min-width:0}
+#view-dashboard .ttab {border-radius:8px;font-size:13px;min-height:36px;padding-inline:11px}
+#view-dashboard .ttab.on {
+  background:var(--s3);color:var(--t1);
+}
+#view-dashboard .ttab.on::after {bottom:1px;left:12px;right:12px;height:2px}
+#view-dashboard .search-box {border-radius:9px;border:1px solid var(--bd2)}
+#view-dashboard .search-box:focus-within {border-color:var(--acc)}
+#view-dashboard .sidebar-l,#view-dashboard .sidebar-r {background:var(--s1);gap:16px}
+#view-dashboard .sidebar-l {border-right:1px solid var(--bd)}
+#view-dashboard .sidebar-r {border-left:1px solid var(--bd)}
+#view-dashboard .main-content {padding:var(--nx-space);scrollbar-gutter:stable}
+#view-dashboard .mini-cal,#view-dashboard .sr-sec {background:var(--bg);border:1px solid var(--bd);border-radius:var(--nx-surface-radius);box-shadow:none}
+#view-dashboard :is(.sl-hdr,.sr-title,.cal-mon) {color:var(--t2);font-size:12px}
+#view-dashboard :is(.sl-txt,.proj-nm,.note-nm) {font-size:13px;line-height:1.5}
+#view-dashboard .note-prev {font-size:12px}
+#view-dashboard .cal-d {border-radius:7px;min-height:24px;align-content:center}
+#view-dashboard .mnav-item {min-height:44px;border-radius:10px}
+#view-dashboard .mnav-item.on {background:var(--s3);color:var(--t1)}
+#view-dashboard :is(.an-card,.gcard,.hab-row,.glass-card,.room-hdr-card,.rem-card,.arc-panel) {
+  background:var(--s1);border:1px solid var(--bd);border-radius:var(--nx-surface-radius);
+  box-shadow:var(--nx-hairline);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+#view-dashboard :is(.an-big,.focus-clock,.hab-pct,.arc-metrics strong) {font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#view-dashboard :is(.an-card,.gcard,.hab-row,.arc-panel) {min-width:0}
+#view-dashboard .view-hdr .view-title {font-weight:600;letter-spacing:-.045em}
+#view-dashboard :is(#view-weekly,#view-habits,#view-focus,#view-analytics,#view-finance,#view-reminders,#view-rooms)>.view-hdr {
+  background:var(--s1);
+  border:1px solid var(--bd);border-radius:var(--nx-surface-radius);
+}
+#view-daily>.view-hdr {min-height:180px;border-radius:var(--nx-surface-radius);box-shadow:var(--nx-hairline)}
+#view-daily #daily-list {border-color:var(--bd);border-radius:var(--nx-surface-radius)}
+#view-daily #daily-list .day-task-row {padding-block:14px}
+#view-daily .task-txt-wrap {font-size:14px}
+#view-daily #nx-tools button {border-radius:9px}
+#view-daily #nx-tools button[aria-pressed=true] {background:var(--s3)}
+#view-dashboard .finput {border:1px solid var(--bd2);border-radius:var(--nx-control-radius)}
+#view-dashboard .pages-layout {border-radius:var(--nx-surface-radius);box-shadow:none}
+#view-dashboard .page-tree-item {min-height:34px;border-radius:8px}
+#view-dashboard .arc-hero {border-radius:var(--nx-surface-radius)}
+#view-dashboard .arc-check[aria-checked=true] > span:last-child {opacity:1;color:var(--t-cap)}
+/* Accent contrast follows the existing runtime contrast calculation. */
+#view-dashboard .arc-grid .full,#view-dashboard .arc-button.primary {color:var(--on-accent,var(--acc-d))}
+#view-dashboard .arc-check[aria-checked=true] .arc-box,#arc-daily .arc-check[aria-checked=true] .arc-box {color:var(--on-accent,var(--acc-d))}
+
+/* Shared interaction grammar: focus, elevation, accessible text and restrained motion. */
+:is(#view-dashboard,#view-landing,#view-login,#view-admin,.modal,.nx-dialog,.arc-dialog) :is(button,a,input,textarea,select,[tabindex],[role=button]):focus-visible {
+  outline:2px solid var(--acc-readable,var(--acc));outline-offset:3px;
+}
+:is(#view-dashboard,#view-landing,#view-login,#view-admin,.modal,.nx-dialog,.arc-dialog) :is(button,a,input,textarea,select) {touch-action:manipulation}
+:is(#view-dashboard,#view-landing,#view-login,#view-admin,.modal) .btn {
+  border-radius:var(--nx-control-radius);font-family:Inter,system-ui,sans-serif;letter-spacing:-.01em;
+}
+:is(#view-dashboard,#view-landing,#view-login,.modal) .btn-acc {box-shadow:none}
+:is(#view-dashboard,#view-landing,#view-login,.modal) .btn-sec {background:var(--s2);border:1px solid var(--bd2)}
+:is(.modal,.nx-dialog,.arc-dialog) {border-radius:var(--nx-surface-radius);border:1px solid var(--bd2);box-shadow:var(--nx-panel-shadow)}
+:is(.modal,.nx-dialog,.arc-dialog) :is(.modal-title,h2) {letter-spacing:-.035em}
+#view-login .auth-box {box-shadow:var(--nx-panel-shadow)}
+#view-login .finput {border:1px solid var(--bd2);border-radius:10px;min-height:46px}
+#view-login .btn-full {min-height:46px}
+#view-login :is(.auth-sub,.auth-switch,.auth-switch-link) {color:var(--t2)}
+#view-admin .admin-topbar {border-bottom:1px solid var(--bd);background:var(--s1)}
+.modal .set-nav-item.on {background:var(--s3)}
+@media(hover:hover) and (pointer:fine) {
+  #view-landing .fcard:hover {border-color:var(--bd2);transform:none;box-shadow:none}
+  #view-dashboard .day-task-row:hover {background:var(--s2)}
+  #view-dashboard .ttab:hover,#view-dashboard .mnav-item:hover {background:var(--s3)}
+}
+@media(max-width:760px) {
+  #view-dashboard .main-content {padding:12px;scrollbar-gutter:auto}
+  #view-dashboard .topbar {gap:5px}
+  #view-dashboard .mnav-item {min-height:44px}
+  #view-daily>.view-hdr {min-height:145px}
+  #view-landing .hero-head :is(.h1,.h2) {font-size:clamp(44px,11vw,80px)}
+  #view-landing .hero-sub {font-size:16px}
+  #view-landing .trust-row {gap:8px 14px}
+}
+@media(max-width:420px) {
+  #view-dashboard .main-content {padding:10px}
+  #view-dashboard .topbar-word {font-size:14px}
+  #view-landing .fgrid {gap:9px}
+  #view-landing .fcard .fdesc {font-size:12px}
+  #view-landing .fcard .ftitle {font-size:15px}
+  #view-landing .fcard.big .ftitle {font-size:19px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #view-landing .fcard:hover,#view-dashboard .btn:hover {transform:none}
+  #view-landing .hero-moon,#view-landing .fcard {animation:none!important}
+  #view-dashboard :is(.ttab,.mnav-item,.btn,.day-task-row),#view-landing :is(.fcard,.btn) {transition-duration:0s!important}
+}
+
+
+/* Remove inherited decorative glows and multi-color fills, not functional masks,
+   custom page-cover colors, status colors, or original artwork geometry. */
+#view-landing :is(.sky-hue,.night-vignette,.moon-halo,.moon-spark,.sc-keylight,.sc-reflect,.nox-ai-demo-ambient) {display:none}
+#view-landing :is(.moon-core,.hero-moon) {filter:none!important;animation:none}
+#view-landing .night-sky .star {animation:none;opacity:.26}
+#view-landing :is(.fcard,.pcard,.sc-panel,.nox-ai-demo) {box-shadow:none}
+#view-landing :is(.fcard,.pcard) {border-radius:var(--nx-surface-radius)}
+#view-landing :is(.fcard,.pcard,.sc-panel,.sc-panel-wrap,.land-footer)::before,
+#view-landing :is(.fcard,.pcard,.sc-panel)::after {background:none;box-shadow:none}
+#view-landing .fcard::before,#view-landing .pcard:not(.pcard-free)::after {display:none}
+#view-landing .fcard:hover .ficon,#view-landing .pfeat-ai .pfeat-ai-ic {filter:none}
+#view-landing .fcard:hover,#view-landing .pcard:hover {background:var(--s1);transform:none;box-shadow:none}
+#view-landing .pcard:not(.pcard-free) {background:var(--s1);border-color:var(--t-cap)}
+#view-landing .pcard-free {background:var(--s1)}
+#view-landing .statement-accent,.ai-panel-title {
+  background:none;color:var(--t1);-webkit-text-fill-color:currentColor;
+}
+.intro-bar span,#view-landing .scroll-progress {background:var(--acc)}
+#view-landing .nox-ai-kicker {color:var(--t2)!important}
+#view-landing .nox-ai-demo {background:var(--s1);border-color:var(--bd2);border-radius:var(--nx-surface-radius)}
+#view-landing .nox-ai-orb {background:var(--t1);color:var(--bg);box-shadow:none}
+#view-landing .nox-ai-live {background:var(--s2);border-color:var(--bd);color:var(--t2)}
+#view-landing .nox-ai-demo.is-playing .nox-ai-send {animation:none}
+#view-landing .nox-ai-command {background:var(--s2);border-color:var(--bd2);border-radius:var(--nx-control-radius)}
+#view-landing .nox-ai-block {background:var(--s2);border-color:var(--bd);border-radius:var(--nx-control-radius)}
+#view-landing .nox-ai-block>i {background:var(--tone);width:3px;border-radius:2px}
+#view-landing .nox-ai-process>span {background:var(--acc)}
+#view-landing .sc-bars span {background:var(--acc)}
+#view-landing .sc-panel {border-radius:var(--nx-surface-radius)}
+#view-landing .sc-panel::after {display:none}
+#view-landing .hero-cta,#view-landing .btn-acc {box-shadow:none}
+
+/* App headers stay neutral. Daily and Arc artwork remain, with a muted monochrome treatment. */
+#view-dashboard :is(#view-weekly,#view-habits,#view-focus,#view-analytics,#view-finance,#view-reminders,#view-rooms) {--ws-tone:var(--t-cap)}
+#view-dashboard .view-hdr>.nx-art-svg,
+#view-dashboard .view-hdr::after {opacity:.56}
+#view-dashboard #view-daily>.view-hdr,
+#view-dashboard #view-daily>.view-hdr[data-phase] {background:#181818;border-color:#414141}
+#view-dashboard #view-daily>.view-hdr>:is(.nx-day-art,.nx-daily-motion) {filter:grayscale(1);opacity:.63}
+#view-dashboard #view-daily #daily-list .day-task-row.is-owl {background:var(--s2);box-shadow:inset 2px 0 var(--acc)}
+#view-dashboard #view-arcs {
+  --nx-route-bg:#181818;--nx-route-fg:#fafafa;--nx-route-label:#c5c5c5;--nx-route-muted:#bcbcbc;
+  --nx-route-line:#414141;--nx-route-action:#fafafa;--nx-route-track:#414141;
+  --nx-season-winter:var(--t-cap);--nx-season-focus:var(--t-cap);--nx-season-start:var(--t-cap);
+}
+#view-dashboard #view-arcs .arc-hero::before,
+#view-dashboard #view-arcs .arc-hero>.nx-art-svg {filter:grayscale(1);opacity:.55}
+#view-dashboard #view-arcs .arc-hero .primary {color:var(--nx-route-bg)}
+#view-dashboard #view-notes .nx-note-empty::before,
+#view-dashboard #view-notes .nx-note-empty>.nx-art-svg {filter:grayscale(1)}
+#view-dashboard #view-analytics .an-card {background:var(--s1);box-shadow:none}
+#view-dashboard .an-bar,#view-dashboard .an-bcol:hover .an-bar {background:var(--acc);box-shadow:none}
+#view-dashboard .rv-focus-chart .rv-line {filter:none}
+#view-dashboard .rv-delta-axis {background:var(--bd2)}
+#view-dashboard .rv-delta-span,#view-dashboard .rv-delta-row[data-dir="down"] .rv-delta-span,
+#view-dashboard .rv-delta-now {background:var(--metric)}
+#view-dashboard .gcard::before,.glass-card::before,.light .glass-card::before,
+.imp-sheet::before,.light .imp-sheet::before,.pro-card-inner::before,.room-scene::before {background:none}
+#view-dashboard .focus-stars,#view-dashboard .gcard::before {display:none}
+#view-dashboard :is(.ai-fab,.letter-fab) {background:var(--s2);border-color:var(--bd2);box-shadow:none;animation:none}
+#view-dashboard :is(.ai-fab,.letter-fab):hover {background:var(--s3);box-shadow:none;transform:none}
+.ai-panel,.notif-panel,.imp-sheet,.pro-card-inner,.celeb-card,.consent-bar,
+#view-admin :is(.astat,.atable-wrap,.pay-admin-card) {background:var(--s1);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--bd2)}
+.ai-panel .ai-command-card {background:var(--s1);border-color:var(--bd)}
+.ai-panel .ai-command-card::before {background:var(--acc)}
+.ai-panel .ai-command-head strong {color:var(--t1)}
+#view-dashboard .room-scene {background:var(--s1)}
+#view-dashboard .room-floor {background:var(--s2)}
+#view-dashboard .room-door {background:var(--s3)}
+#view-dashboard :is(.room-avatar-head,.room-avatar-torso) {background:var(--t-cap)}
+#view-dashboard .room-avatar.focusing :is(.room-avatar-head,.room-avatar-torso) {background:var(--acc)}
+.sub-hero.is-pro,.rc-machine {background:var(--s2)}
+.sub-bar-fill.is-unlimited {background:var(--acc)}
+#view-admin .askel {background:var(--s3);animation:none}
+.modal-overlay,.sheet-overlay {backdrop-filter:none;-webkit-backdrop-filter:none}
+.auth-home-btn {background:var(--s1);backdrop-filter:none;-webkit-backdrop-filter:none}
+:is(#view-dashboard,#view-landing,#view-login,.modal) .btn-acc:hover {box-shadow:none}
+
+/* NOX Moonlight — dark landing hero only. No decorative colour gradients. */
+#view-landing.nx-moonlight .nx-ray-field {position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease}
+#view-landing.nx-moonlight .nx-ray-field.is-visible {opacity:1}
+.nx-ray-canvas,.nx-ray-fallback {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nx-ray-canvas {visibility:hidden}
+.nx-ray-field.is-webgl .nx-ray-canvas {visibility:visible}
+.nx-ray-field.is-webgl .nx-ray-fallback {visibility:hidden}
+#view-landing.nx-moonlight .sky-moon {left:70%;top:38%;width:min(510px,42vw);height:min(510px,42vw)}
+#view-landing.nx-moonlight .sky-moon-par {transform:none!important}
+@media(min-width:761px) {
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero {align-items:flex-start;text-align:left;padding-left:max(7vw,32px)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero-c {width:44%;max-width:560px}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight :is(.h1,.h2) {font-size:clamp(45px,5.6vw,82px)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight :is(.hero-sub,.hero-value) {margin-left:0}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .trust-row {justify-content:flex-start;margin-left:0;margin-right:0}
+}
+@media(max-width:760px) {
+  #view-landing.nx-moonlight .sky-moon {left:61%;top:22%;width:min(250px,62vw);height:min(250px,62vw)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero {justify-content:flex-start;padding-top:max(220px,35svh)}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .hero-c {max-width:100%}
+  :root:not(.light) body:not(.light) #view-landing.nx-moonlight .trust-row {gap:8px 14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #view-landing.nx-moonlight .nx-ray-field {transition:none}
+}
+
+/* Owner request: remove redundant landing tagline from hero and footer, in every language. */
+#view-landing :is(.hero-whisper,.footer-tagline)[data-t="hero_whisper"] {display:none!important}

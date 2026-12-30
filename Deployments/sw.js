@@ -4,11 +4,11 @@
 // Deploy: shu fayl index.html bilan bir xil papkada (root) turishi shart.
 // ════════════════════════════════════════════════════════
 
-const CACHE = "nox-v9-art-entry";
+const CACHE = "nox-v12-moonlight";
 
 self.addEventListener("install", (e) => { e.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    await cache.addAll(['/', '/assets/planner.css','/assets/workspace.css','/assets/workspace-art.svg','/assets/artwork-entry.js','/assets/arc-ascent.svg','/assets/arc-mark.svg','/assets/arcs.css','/assets/arcs.js','/assets/arcs-core.js','/assets/daily-horizon.svg','/assets/planner-core.js','/assets/planner-live.js','/assets/planner-vendor/confetti.js','/assets/planner-vendor/fadeInUp.css','/assets/planner-vendor/fadeOutRight.css','/assets/planner.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2']);
+    await cache.addAll(['/', '/assets/planner.css','/assets/workspace.css','/assets/workspace-art.svg','/assets/artwork-entry.js','/assets/hero-rays.js','/assets/arc-ascent.svg','/assets/arc-mark.svg','/assets/arcs.css','/assets/arcs.js','/assets/arcs-core.js','/assets/daily-horizon.svg','/assets/planner-core.js','/assets/planner-live.js','/assets/planner-vendor/confetti.js','/assets/planner-vendor/fadeInUp.css','/assets/planner-vendor/fadeOutRight.css','/assets/planner.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2']);
     await self.skipWaiting();
   })()); });
 self.addEventListener("activate", (e) => {
